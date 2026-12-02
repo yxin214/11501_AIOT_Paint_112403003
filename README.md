@@ -162,24 +162,9 @@ APK 輸出位置：
 
 ---
 
-## Demo 步驟（模擬器）
+## 協定測試（Python）
 
-1. 在 Android Studio 啟動 3 台模擬器。**第一台（emulator-5554）當 Server**，其他當 Client。
-2. 安裝 App：在 5554 安裝 `server`，其他模擬器安裝 `client`（在 Android Studio 選擇裝置後 Run，或用 `adb -s <device> install -r <apk>`）。
-3. 在專案根目錄用 **PowerShell** 執行：
-   ```powershell
-   .\scripts\demo_setup.bat
-   ```
-   腳本會依序：列出裝置 → 用 `emu avd name` 確認 emulator-5554 是哪一台 AVD → `adb -s emulator-5554 forward tcp:6200 tcp:6200` → 顯示 `forward --list` → 暫停。
-   （也可以手動執行 `adb -s emulator-5554 forward tcp:6200 tcp:6200`。）
-4. emulator-5554：開啟 Paint Server，輸入名稱，按 **START SERVER**。
-5. 每台 Client：開啟 Paint Client，輸入不同名稱，IP 用 **10.0.2.2**、Port 用 **6200**，按 CONNECT。
-   > 10.0.2.2 是模擬器連到電腦本機的位址；電腦的 6200 已經轉送到 emulator-5554。
-6. 開始一起畫圖。
-
-### 用 Python 模擬更多 Client
-
-完成 adb forward 並在 Server 按下 START 後：
+先執行 `adb -s emulator-5554 forward tcp:6200 tcp:6200`（或 `.\scripts\demo_setup.bat`），並在 Server 按下 START SERVER 後：
 
 ```powershell
 python scripts\protocol_test.py            # 自動測試（加入、重名、快照、撤銷、擁有者檢查、清除、踢出…）
@@ -188,38 +173,20 @@ python scripts\protocol_test.py --hold 60  # Alice / Bob 各畫一筆並保持�
 
 ---
 
-## Demo 影片腳本（約 3 分鐘）
+## 介面截圖
 
-| 時間 | 畫面 | 操作與旁白 |
+### Server
+
+| Server 第一頁 | Server 畫布頁（觀看模式） | 使用者列表（清除 / 踢出） | Server 深色模式與事件紀錄 |
+|---|---|---|---|
+| <img src="docs/screenshots/server_setup.png" width="220" alt="Server 第一頁"> | <img src="docs/screenshots/server_canvas.png" width="220" alt="Server 畫布頁（觀看模式）"> | <img src="docs/screenshots/server_users.png" width="220" alt="使用者列表（清除 / 踢出）"> | <img src="docs/screenshots/server_dark.png" width="220" alt="Server 深色模式與事件紀錄"> |
+
+### Client
+
+| Client 第一頁 | Client 畫布頁 | 清除我的筆跡確認 |
 |---|---|---|
-| 0:00 | PowerShell | 執行 `.\scripts\demo_setup.bat`，說明 emulator-5554 是 Server，並把 6200 轉送給它 |
-| 0:15 | Server 第一頁 | 清空名稱並按 START，展示「請輸入 Server 名稱」錯誤；輸入名稱後按 START SERVER |
-| 0:30 | Server 畫布頁 | 指出頂部 IP:Port、運作中狀態、在線 0 人 |
-| 0:40 | Client 1 第一頁 | 名稱留空，展示驗證錯誤；輸入 Alice / 10.0.2.2 / 6200 後 CONNECT，顯示 loading 後進入畫布 |
-| 1:00 | Client 2 | 也用 Alice 連線，展示「名稱已被使用」；改成 Bob 後成功，Alice 收到「Bob 加入」通知 |
-| 1:15 | 兩個 Client | 兩人同時畫畫，展示不同顏色及即時同步；Server 畫面同步顯示 |
-| 1:35 | Client 1 | 撤銷最近一筆；切換橡皮擦，擦 Bob 的筆跡沒有反應，擦自己的筆跡才會刪除；清除我的（確認對話框） |
-| 2:00 | 新 Client / Python | 中途加入，展示新加入者會看到完整快照 |
-| 2:10 | Server 使用者列表 | 打開列表，展示名稱、IP:Port、顏色；清除 Bob 的筆跡；踢出 Bob（確認），Bob 顯示「你已被 Server 踢出」並回到第一頁，其他人收到通知且 Bob 的筆跡消失 |
-| 2:35 | Server | 清除所有筆跡（確認）；展開事件紀錄 |
-| 2:45 | Client | 按返回離開，Server 和其他人收到離開通知並移除他的筆跡 |
-| 2:55 | Server | 按 STOP SERVER，Client 顯示「Server 已關閉」並自動回到第一頁；Server 回到第一頁並可再次 START |
+| <img src="docs/screenshots/client_setup.png" width="220" alt="Client 第一頁"> | <img src="docs/screenshots/client_canvas.png" width="220" alt="Client 畫布頁"> | <img src="docs/screenshots/client_clear_confirm.png" width="220" alt="清除我的筆跡確認"> |
 
----
-
-## 截圖
-
-位於 `docs/screenshots/`：
-
-| 檔案 | 內容 |
-|---|---|
-| `server_setup.png` | Server 第一頁 |
-| `server_canvas.png` | Server 畫布頁（觀看模式） |
-| `server_users.png` | 使用者列表（清除 / 踢出） |
-| `server_dark.png` | Server 深色模式與事件紀錄 |
-| `client_setup.png` | Client 第一頁 |
-| `client_canvas.png` | Client 畫布頁 |
-| `client_clear_confirm.png` | 清除我的筆跡確認 |
-| `client_kicked.png` | 被踢出後回到第一頁 |
-| `client_server_closed.png` | Server 關閉後回到第一頁 |
-| `client_dark.png` | Client 深色模式（畫布維持白色） |
+| 被踢出後回到第一頁 | Server 關閉後回到第一頁 | Client 深色模式（畫布維持白色） |
+|---|---|---|
+| <img src="docs/screenshots/client_kicked.png" width="220" alt="被踢出後回到第一頁"> | <img src="docs/screenshots/client_server_closed.png" width="220" alt="Server 關閉後回到第一頁"> | <img src="docs/screenshots/client_dark.png" width="220" alt="Client 深色模式（畫布維持白色）"> |
