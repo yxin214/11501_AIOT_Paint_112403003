@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 與 Protocol.MAX_NAME_LENGTH 一致 -->
+    <integer name="max_name_length">16</integer>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App 主題：Material 3 DayNight，色彩來自 colors.xml（深色模式自動切換 values-night） -->
+    <style name="Theme.PaintClient" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_primary</item>
+        <item name="colorOnPrimary">@color/md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_on_primary_container</item>
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.PaintClient.Dialog</item>
+    </style>
+
+    <style name="ThemeOverlay.PaintClient.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/md_primary</item>
+    </style>
+
+    <!-- 第一頁的圓角大按鈕 -->
+    <style name="Widget.PaintClient.BigButton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/button_radius</item>
+        <item name="android:textSize">@dimen/button_text</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <!-- 第一頁的 outlined 輸入框 -->
+    <style name="Widget.PaintClient.Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/input_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/input_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/input_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/input_radius</item>
+        <item name="startIconTint">?attr/colorPrimary</item>
+    </style>
+
+    <!-- 畫筆 / 橡皮擦切換：選取時主色實心、未選取時透明，狀態一眼可見 -->
+    <style name="Widget.PaintClient.ModeToggle" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/toggle_bg</item>
+        <item name="android:textColor">@color/toggle_fg</item>
+        <item name="iconTint">@color/toggle_fg</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+        <item name="android:minHeight">@dimen/tool_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/space_l</item>
+        <item name="android:paddingEnd">@dimen/space_l</item>
+    </style>
+
+    <!-- 撤銷 / 清除我的：圓形 tonal icon 按鈕 -->
+    <style name="Widget.PaintClient.ToolIconButton" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
+        <item name="android:minWidth">@dimen/tool_height</item>
+        <item name="android:minHeight">@dimen/tool_height</item>
+    </style>
+</resources>

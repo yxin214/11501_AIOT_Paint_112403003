@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Client 畫布頁頂部工具列：在線名單、離開 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_members"
+        android:icon="@drawable/ic_group"
+        android:title="@string/menu_members"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_leave"
+        android:icon="@drawable/ic_logout"
+        android:title="@string/menu_leave"
+        app:showAsAction="always" />
+</menu>

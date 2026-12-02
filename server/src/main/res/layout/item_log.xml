@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 事件紀錄的一列：彩色圓點 + 時間 + 內容 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/space_xs"
+    android:paddingBottom="@dimen/space_xs">
+
+    <View
+        android:id="@+id/logDot"
+        android:layout_width="@dimen/log_dot_size"
+        android:layout_height="@dimen/log_dot_size"
+        android:background="@drawable/bg_color_dot" />
+
+    <TextView
+        android:id="@+id/tvLogTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_s"
+        android:fontFamily="monospace"
+        android:textAppearance="?attr/textAppearanceLabelSmall"
+        android:textColor="?android:attr/textColorSecondary"
+        tools:text="12:03:45" />
+
+    <TextView
+        android:id="@+id/tvLogText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_s"
+        android:layout_weight="1"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        tools:text="Alice 加入（127.0.0.1:41234）" />
+</LinearLayout>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Client 畫布頁：
+    頂部 MaterialToolbar（Server 名稱、IP:Port、在線名單、離開）
+    → 身分列（自己的顏色色塊 + Hi! 名稱、在線人數）
+    → 固定通知區（最近 3 則）
+    → 置中的 3:4 白色畫布
+    → 底部工具列（畫筆 / 橡皮擦、撤銷、清除我的）
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurfaceContainer"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:logo="@drawable/ic_palette"
+        app:menu="@menu/menu_client"
+        app:subtitleTextAppearance="?attr/textAppearanceBodySmall"
+        app:titleTextAppearance="?attr/textAppearanceTitleLarge"
+        tools:subtitle="10.0.2.2:6200"
+        tools:title="PaintRoom" />
+
+    <!-- 身分列：自己的顏色 + Hi! 名稱 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_l"
+        android:paddingEnd="@dimen/space_m"
+        android:paddingBottom="@dimen/space_xs">
+
+        <View
+            android:id="@+id/myColorDot"
+            android:layout_width="@dimen/my_dot_size"
+            android:layout_height="@dimen/my_dot_size"
+            android:background="@drawable/bg_color_dot"
+            android:contentDescription="@string/cd_my_color" />
+
+        <TextView
+            android:id="@+id/tvHello"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_s"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textStyle="bold"
+            tools:text="Hi! Alice" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipOnline"
+            style="@style/Widget.Material3.Chip.Assist.Elevated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:chipIcon="@drawable/ic_group"
+            app:chipIconTint="?attr/colorPrimary"
+            tools:text="在線 3 人" />
+    </LinearLayout>
+
+    <!-- 固定通知區：高度固定，畫布不會因為通知而跳動 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/notice_area_height"
+        android:paddingStart="@dimen/space_l"
+        android:paddingEnd="@dimen/space_l">
+
+        <TextView
+            android:id="@+id/tvNoticeEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:drawablePadding="@dimen/space_xs"
+            android:gravity="center_vertical"
+            android:text="@string/notice_empty"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?android:attr/textColorSecondary"
+            app:drawableStartCompat="@drawable/ic_notifications"
+            app:drawableTint="?android:attr/textColorSecondary" />
+
+        <LinearLayout
+            android:id="@+id/noticeList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:animateLayoutChanges="true"
+            android:orientation="vertical" />
+    </FrameLayout>
+
+    <!-- 畫布區：3:4 白色畫布置中，卡片陰影 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/canvas_backdrop"
+        android:padding="@dimen/canvas_margin">
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Material3.CardView.Elevated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            app:cardBackgroundColor="@color/canvas_paper"
+            app:cardCornerRadius="@dimen/canvas_radius"
+            app:cardElevation="@dimen/canvas_elevation">
+
+            <com.aiot.paint.client.PaintCanvasView
+                android:id="@+id/canvasView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 橡皮擦模式提示（不攔截觸控） -->
+        <TextView
+            android:id="@+id/tvModeHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="@dimen/space_s"
+            android:background="@drawable/bg_mode_hint"
+            android:elevation="@dimen/canvas_elevation"
+            android:paddingStart="@dimen/space_m"
+            android:paddingTop="@dimen/space_xs"
+            android:paddingEnd="@dimen/space_m"
+            android:paddingBottom="@dimen/space_xs"
+            android:text="@string/mode_eraser_hint"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="@color/mode_hint_text"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- 底部工具列 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_l"
+        android:paddingTop="@dimen/space_s"
+        android:paddingEnd="@dimen/space_l"
+        android:paddingBottom="@dimen/space_s">
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggleMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:checkedButton="@+id/btnPen"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPen"
+                style="@style/Widget.PaintClient.ModeToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_pen"
+                app:icon="@drawable/ic_brush" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEraser"
+                style="@style/Widget.PaintClient.ModeToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_eraser"
+                app:icon="@drawable/ic_eraser" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUndo"
+                style="@style/Widget.PaintClient.ToolIconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/tool_undo"
+                app:icon="@drawable/ic_undo" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="@string/tool_undo"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/tool_label_text" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_s"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnClearMine"
+                style="@style/Widget.PaintClient.ToolIconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/tool_clear_mine"
+                app:icon="@drawable/ic_delete_sweep" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="@string/tool_clear_mine"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/tool_label_text" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

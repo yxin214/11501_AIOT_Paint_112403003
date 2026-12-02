@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Server 配色：Indigo（深色模式）。畫布紙張與筆跡顏色不變，維持白底 -->
+<resources>
+    <color name="md_primary">#BAC3FF</color>
+    <color name="md_on_primary">#08218A</color>
+    <color name="md_primary_container">#293CA0</color>
+    <color name="md_on_primary_container">#DEE0FF</color>
+    <color name="md_secondary">#C3C5DD</color>
+    <color name="md_secondary_container">#43465A</color>
+    <color name="md_on_secondary_container">#E0E1F9</color>
+
+    <color name="setup_bg_start">#1D2140</color>
+    <color name="setup_bg_end">#121318</color>
+    <color name="canvas_backdrop">#1A1B22</color>
+
+    <color name="status_offline">#757575</color>
+
+    <color name="event_info">#BAC3FF</color>
+    <color name="event_join">#81C784</color>
+    <color name="event_leave">#B0BEC5</color>
+    <color name="event_kick">#EF9A9A</color>
+    <color name="event_clear">#FFB74D</color>
+
+    <color name="danger">#FFB4AB</color>
+    <color name="on_danger">#690005</color>
+</resources>

@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">Paint Server</string>
+
+    <!-- 第一頁 -->
+    <string name="setup_title">Online Paint Server</string>
+    <string name="setup_subtitle">建立一張共享畫布，讓多個 Client 一起即時繪畫</string>
+    <string name="hint_server_name">Server 名稱</string>
+    <string name="default_server_name">PaintRoom</string>
+    <string name="label_port">Port %1$d</string>
+    <string name="btn_start_server">START SERVER</string>
+    <string name="error_name_empty">請輸入 Server 名稱</string>
+    <string name="error_name_invalid">名稱不可含 | , ; : 符號，且最多 16 個字</string>
+
+    <!-- 畫布頁 -->
+    <string name="subtitle_watch_only">觀看模式 · Server 不能繪畫</string>
+    <string name="status_starting">啟動中…</string>
+    <string name="status_live">運作中</string>
+    <string name="subtitle_running">%1$s:%2$d · 觀看模式</string>
+    <string name="status_failed">啟動失敗</string>
+    <string name="chip_online">在線 %1$d 人</string>
+    <string name="btn_stop">STOP SERVER</string>
+    <string name="menu_users">使用者列表</string>
+    <string name="menu_clear_all">清除所有筆跡</string>
+    <string name="canvas_hint_server">等待使用者開始繪畫…</string>
+    <string name="msg_server_start_failed">Server 啟動失敗：%1$s</string>
+    <string name="msg_cleared_all">已清除所有筆跡</string>
+
+    <!-- 對話框 -->
+    <string name="dialog_clear_all_title">清除所有筆跡？</string>
+    <string name="dialog_clear_all_msg">畫布上所有使用者的筆跡都會被刪除，所有人的畫面會同步清空。</string>
+    <string name="dialog_kick_title">踢出使用者？</string>
+    <string name="dialog_kick_msg">確定要將「%1$s」踢出嗎？他的所有筆跡也會一併清除。</string>
+    <string name="btn_clear">清除</string>
+    <string name="btn_kick">踢出</string>
+    <string name="btn_cancel">取消</string>
+
+    <!-- 使用者列表 -->
+    <string name="sheet_users_title">在線使用者（%1$d）</string>
+    <string name="sheet_users_empty">目前沒有使用者連線</string>
+    <string name="sheet_users_hint">清除：刪除該使用者的所有筆跡　踢出：中斷他的連線</string>
+    <string name="user_detail">%1$s · %2$d 筆</string>
+    <string name="cd_clear_user">清除 %1$s 的筆跡</string>
+    <string name="cd_kick_user">踢出 %1$s</string>
+    <string name="cd_color">筆跡顏色</string>
+
+    <!-- 事件紀錄 -->
+    <string name="log_title">事件紀錄</string>
+    <string name="log_empty">尚無事件</string>
+    <string name="cd_expand_log">展開或收合事件紀錄</string>
+    <string name="log_server_started">Server 已啟動：%1$s:%2$d</string>
+    <string name="log_server_error">Server 錯誤：%1$s</string>
+    <string name="log_joined">%1$s 加入（%2$s）</string>
+    <string name="log_left">%1$s 離開了</string>
+    <string name="log_disconnected">%1$s 斷線離開</string>
+    <string name="log_kicked">已踢出 %1$s</string>
+    <string name="log_clear_mine">%1$s 清除了自己的筆跡</string>
+    <string name="log_clear_user">已清除 %1$s 的筆跡</string>
+    <string name="log_clear_all">已清除所有筆跡</string>
+</resources>

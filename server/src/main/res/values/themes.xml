@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App 主題：Material 3 DayNight，色彩來自 colors.xml（深色模式自動切換 values-night） -->
+    <style name="Theme.PaintServer" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_primary</item>
+        <item name="colorOnPrimary">@color/md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_on_primary_container</item>
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.PaintServer.Dialog</item>
+    </style>
+
+    <style name="ThemeOverlay.PaintServer.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/md_primary</item>
+    </style>
+
+    <!-- 第一頁的圓角大按鈕 -->
+    <style name="Widget.PaintServer.BigButton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/button_radius</item>
+        <item name="android:textSize">@dimen/button_text</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <!-- 第一頁的 outlined 輸入框 -->
+    <style name="Widget.PaintServer.Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/input_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/input_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/input_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/input_radius</item>
+        <item name="startIconTint">?attr/colorPrimary</item>
+    </style>
+
+    <!-- STOP SERVER：紅色實心膠囊按鈕 -->
+    <style name="Widget.PaintServer.StopButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/danger</item>
+        <item name="android:textColor">@color/on_danger</item>
+        <item name="iconTint">@color/on_danger</item>
+        <item name="cornerRadius">@dimen/pill_radius</item>
+        <item name="android:minHeight">@dimen/control_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- 使用者列表中的圓形 icon 按鈕：清除（tonal）、踢出（紅色） -->
+    <style name="Widget.PaintServer.RowIconButton" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
+        <item name="android:minWidth">@dimen/row_button_size</item>
+        <item name="android:minHeight">@dimen/row_button_size</item>
+    </style>
+
+    <style name="Widget.PaintServer.KickButton" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="android:minWidth">@dimen/row_button_size</item>
+        <item name="android:minHeight">@dimen/row_button_size</item>
+        <item name="backgroundTint">@color/danger</item>
+        <item name="iconTint">@color/on_danger</item>
+    </style>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Server 畫布頁頂部工具列：使用者列表、清除所有筆跡 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_users"
+        android:icon="@drawable/ic_group"
+        android:title="@string/menu_users"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_clear_all"
+        android:icon="@drawable/ic_delete_sweep"
+        android:title="@string/menu_clear_all"
+        app:showAsAction="always" />
+</menu>

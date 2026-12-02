@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Client 配色：Coral Orange（淺色模式）；深色模式覆寫於 values-night/colors.xml -->
+<resources>
+    <!-- 品牌主色（launcher icon 背景） -->
+    <color name="brand_primary">#E8590C</color>
+
+    <!-- Material 3 色彩 token -->
+    <color name="md_primary">#A23F00</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#FFDBCC</color>
+    <color name="md_on_primary_container">#351000</color>
+    <color name="md_secondary">#77574A</color>
+    <color name="md_secondary_container">#FFDBCC</color>
+    <color name="md_on_secondary_container">#2C160C</color>
+
+    <!-- 頁面背景 -->
+    <color name="setup_bg_start">#FFE3D6</color>
+    <color name="setup_bg_end">#FFF8F5</color>
+    <color name="canvas_backdrop">#F1E9E5</color>
+
+    <!-- 畫布本身固定白底（深色模式也一樣） -->
+    <color name="canvas_paper">#FFFFFF</color>
+    <color name="canvas_hint">#A89A93</color>
+    <color name="eraser_cursor">#99607080</color>
+    <color name="mode_hint_text">#FFFFFF</color>
+
+    <!-- 通知圓點顏色 -->
+    <color name="event_join">#2E7D32</color>
+    <color name="event_leave">#78909C</color>
+    <color name="event_kick">#C62828</color>
+    <color name="event_clear">#EF6C00</color>
+</resources>

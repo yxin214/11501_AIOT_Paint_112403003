@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 間距 -->
+    <dimen name="space_xxs">2dp</dimen>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">12dp</dimen>
+    <dimen name="space_l">16dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+
+    <!-- 第一頁 -->
+    <dimen name="card_radius">28dp</dimen>
+    <dimen name="card_elevation">6dp</dimen>
+    <dimen name="card_max_width">440dp</dimen>
+    <dimen name="logo_size">88dp</dimen>
+    <dimen name="logo_icon_padding">20dp</dimen>
+    <dimen name="input_radius">16dp</dimen>
+    <dimen name="button_height">60dp</dimen>
+    <dimen name="button_radius">30dp</dimen>
+    <dimen name="button_text">16sp</dimen>
+    <dimen name="progress_corner">2dp</dimen>
+
+    <!-- 畫布頁 -->
+    <dimen name="my_dot_size">22dp</dimen>
+    <dimen name="canvas_margin">12dp</dimen>
+    <dimen name="canvas_radius">6dp</dimen>
+    <dimen name="canvas_elevation">6dp</dimen>
+    <dimen name="canvas_hint_text">15sp</dimen>
+    <dimen name="notice_area_height">92dp</dimen>
+    <dimen name="notice_dot_size">8dp</dimen>
+    <dimen name="notice_pill_height">26dp</dimen>
+    <dimen name="tool_height">48dp</dimen>
+    <dimen name="tool_bar_radius">24dp</dimen>
+    <dimen name="tool_label_text">11sp</dimen>
+
+    <!-- 筆跡：粗細約 6dp、橡皮擦容許誤差約 24dp -->
+    <dimen name="stroke_width">6dp</dimen>
+    <dimen name="stroke_min_step">1.5dp</dimen>
+    <dimen name="eraser_tolerance">24dp</dimen>
+    <dimen name="eraser_cursor_stroke">2dp</dimen>
+
+    <!-- 名單 -->
+    <dimen name="user_dot_size">28dp</dimen>
+    <dimen name="sheet_handle_width">36dp</dimen>
+    <dimen name="sheet_handle_height">4dp</dimen>
+</resources>

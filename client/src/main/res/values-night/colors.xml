@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Client 配色：Coral Orange（深色模式）。畫布紙張維持白底 -->
+<resources>
+    <color name="md_primary">#FFB596</color>
+    <color name="md_on_primary">#571E00</color>
+    <color name="md_primary_container">#7B2F00</color>
+    <color name="md_on_primary_container">#FFDBCC</color>
+    <color name="md_secondary">#E7BEAD</color>
+    <color name="md_secondary_container">#5D4033</color>
+    <color name="md_on_secondary_container">#FFDBCC</color>
+
+    <color name="setup_bg_start">#3A2017</color>
+    <color name="setup_bg_end">#151110</color>
+    <color name="canvas_backdrop">#1F1A18</color>
+
+    <color name="event_join">#81C784</color>
+    <color name="event_leave">#B0BEC5</color>
+    <color name="event_kick">#EF9A9A</color>
+    <color name="event_clear">#FFB74D</color>
+</resources>

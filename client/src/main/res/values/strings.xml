@@ -1,0 +1,74 @@
+<resources>
+    <string name="app_name">Paint Client</string>
+
+    <!-- 第一頁 -->
+    <string name="setup_title">Online Paint</string>
+    <string name="setup_subtitle">連上 Server，和大家在同一張畫布上即時作畫</string>
+    <string name="hint_name">你的名稱</string>
+    <string name="hint_host">Server IP</string>
+    <string name="hint_port">Port</string>
+    <string name="default_host">10.0.2.2</string>
+    <string name="helper_host">模擬器連本機請用 10.0.2.2</string>
+    <string name="btn_connect">CONNECT</string>
+    <string name="btn_connecting">連線中…</string>
+    <string name="error_name_empty">請輸入名稱</string>
+    <string name="error_name_invalid">名稱不可含 | , ; : 符號，且最多 16 個字</string>
+    <string name="error_name_taken">名稱已被使用</string>
+    <string name="error_host_empty">請輸入 Server IP</string>
+    <string name="error_host_invalid">IP 格式不正確</string>
+    <string name="error_port_empty">請輸入 Port</string>
+    <string name="error_port_invalid">Port 必須介於 1～65535</string>
+
+    <!-- 連線失敗原因 -->
+    <string name="fail_invalid_name">Server 拒絕了這個名稱，請換一個</string>
+    <string name="fail_server_closing">Server 正在關閉，請稍後再試</string>
+    <string name="fail_timeout">連線逾時（5 秒），請確認 IP、Port 與 Server 是否已啟動</string>
+    <string name="fail_refused">連線被拒絕：Server 尚未啟動或 Port 錯誤（模擬器記得 adb forward）</string>
+    <string name="fail_unknown_host">找不到主機：%1$s</string>
+    <string name="fail_no_response">Server 沒有回應：請確認 Server 已按下 START SERVER</string>
+    <string name="fail_io">連線失敗：%1$s</string>
+
+    <!-- 被動斷線對話框 -->
+    <string name="dialog_kicked_title">你已被 Server 踢出</string>
+    <string name="dialog_kicked_msg">你的筆跡已被清除，連線已安全中斷。可以重新連線。</string>
+    <string name="dialog_server_closed_title">Server 已關閉</string>
+    <string name="dialog_server_closed_msg">Server 已停止服務，連線已安全中斷並回到連線畫面。</string>
+    <string name="dialog_connection_lost_msg">與 Server 的連線意外中斷，已安全斷線並回到連線畫面。</string>
+    <string name="btn_ok">知道了</string>
+
+    <!-- 畫布頁 -->
+    <string name="subtitle_address">%1$s:%2$d</string>
+    <string name="hello_name">Hi! %1$s</string>
+    <string name="chip_online">在線 %1$d 人</string>
+    <string name="menu_members">在線名單</string>
+    <string name="menu_leave">離開</string>
+    <string name="canvas_hint_client">用手指在這裡畫畫</string>
+    <string name="mode_pen">畫筆</string>
+    <string name="mode_eraser">橡皮擦</string>
+    <string name="mode_eraser_hint">橡皮擦：點擊或劃過自己的筆跡，整筆刪除</string>
+    <string name="tool_undo">撤銷</string>
+    <string name="tool_clear_mine">清除我的</string>
+    <string name="cd_my_color">我的筆跡顏色</string>
+    <string name="cd_color">筆跡顏色</string>
+
+    <!-- 清除我的筆跡 -->
+    <string name="dialog_clear_mine_title">清除我的所有筆跡？</string>
+    <string name="dialog_clear_mine_msg">只會刪除你自己畫的筆跡，其他人的不受影響。</string>
+    <string name="btn_clear">清除</string>
+    <string name="btn_cancel">取消</string>
+
+    <!-- 通知 -->
+    <string name="notice_title">通知</string>
+    <string name="notice_empty">還沒有通知</string>
+    <string name="notice_join">%1$s 加入了</string>
+    <string name="notice_leave">%1$s 離開了</string>
+    <string name="notice_disconnect">%1$s 斷線離開了</string>
+    <string name="notice_kick">%1$s 被踢出</string>
+    <string name="notice_clear_user">Server 清除了 %1$s 的筆跡</string>
+    <string name="notice_clear_me">Server 清除了你的筆跡</string>
+    <string name="notice_clear_all">Server 清除了畫布</string>
+
+    <!-- 在線名單 -->
+    <string name="sheet_members_title">在線使用者（%1$d）</string>
+    <string name="member_me">%1$s（你）</string>
+</resources>

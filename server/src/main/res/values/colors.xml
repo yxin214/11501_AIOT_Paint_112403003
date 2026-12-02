@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Server 配色：Indigo（淺色模式）；深色模式覆寫於 values-night/colors.xml -->
+<resources>
+    <!-- 品牌主色（launcher icon 背景） -->
+    <color name="brand_primary">#3949AB</color>
+
+    <!-- Material 3 色彩 token -->
+    <color name="md_primary">#4355B9</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#DEE0FF</color>
+    <color name="md_on_primary_container">#00105C</color>
+    <color name="md_secondary">#5B5D72</color>
+    <color name="md_secondary_container">#E0E1F9</color>
+    <color name="md_on_secondary_container">#181A2C</color>
+
+    <!-- 頁面背景 -->
+    <color name="setup_bg_start">#E3E6FF</color>
+    <color name="setup_bg_end">#FBF8FF</color>
+    <color name="canvas_backdrop">#E8EAF2</color>
+
+    <!-- 畫布本身固定白底（深色模式也一樣） -->
+    <color name="canvas_paper">#FFFFFF</color>
+    <color name="canvas_hint">#9AA0B4</color>
+    <color name="eraser_cursor">#99607080</color>
+
+    <!-- 連線狀態點 -->
+    <color name="status_online">#2EB872</color>
+    <color name="status_offline">#9E9E9E</color>
+
+    <!-- 事件紀錄的圓點顏色 -->
+    <color name="event_info">#4355B9</color>
+    <color name="event_join">#2E7D32</color>
+    <color name="event_leave">#78909C</color>
+    <color name="event_kick">#C62828</color>
+    <color name="event_clear">#EF6C00</color>
+
+    <!-- 危險動作（STOP / 踢出） -->
+    <color name="danger">#BA1A1A</color>
+    <color name="on_danger">#FFFFFF</color>
+
+    <!-- 10 種高辨識度筆跡顏色（依序分配，全部用完才重複） -->
+    <color name="stroke_red">#E53935</color>
+    <color name="stroke_blue">#1E88E5</color>
+    <color name="stroke_green">#43A047</color>
+    <color name="stroke_orange">#FB8C00</color>
+    <color name="stroke_purple">#8E24AA</color>
+    <color name="stroke_teal">#00897B</color>
+    <color name="stroke_pink">#D81B60</color>
+    <color name="stroke_brown">#6D4C41</color>
+    <color name="stroke_black">#212121</color>
+    <color name="stroke_amber">#F9A825</color>
+
+    <integer-array name="stroke_palette">
+        <item>@color/stroke_red</item>
+        <item>@color/stroke_blue</item>
+        <item>@color/stroke_green</item>
+        <item>@color/stroke_orange</item>
+        <item>@color/stroke_purple</item>
+        <item>@color/stroke_teal</item>
+        <item>@color/stroke_pink</item>
+        <item>@color/stroke_brown</item>
+        <item>@color/stroke_black</item>
+        <item>@color/stroke_amber</item>
+    </integer-array>
+</resources>
